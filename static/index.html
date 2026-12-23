@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>SmartNote AI</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f7f8fa;color:#1f2937;height:100vh;overflow:hidden}
+.top{height:60px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 26px;justify-content:space-between}
+.logo{font-size:19px;font-weight:700;color:#2f5fd0}.logo span{font-size:12px;color:#9ca3af;font-weight:400;margin-left:8px}
+.right{font-size:13px;color:#6b7280;display:flex;gap:16px}
+.wrap{display:flex;height:calc(100vh - 60px)}
+.side{width:218px;background:#fff;border-right:1px solid #e5e7eb;padding:20px 14px}
+.side h3{font-size:12px;color:#9ca3af;font-weight:500;margin-bottom:10px}
+.course{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;font-size:14px;color:#374151;cursor:pointer;margin-bottom:3px}
+.course:hover{background:#f5f7fb}.course.active{background:#eef3fe;color:#2f5fd0;font-weight:600}
+.course .n{color:#9ca3af;font-size:12px}
+.add{margin-top:12px;border:1px dashed #c7d2e5;color:#2f5fd0;text-align:center;padding:9px;border-radius:8px;font-size:13px;cursor:pointer}
+.main{flex:1;padding:22px 28px;overflow:auto}
+.bar{display:flex;gap:14px;margin-bottom:20px}
+.search{flex:1;height:40px;border:1px solid #e5e7eb;border-radius:9px;background:#fff;padding:0 14px;font-size:13px}
+.btn{background:#2f5fd0;color:#fff;border:none;border-radius:9px;height:40px;padding:0 20px;font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid #e9ecf2;border-radius:12px;padding:16px;height:150px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.15s}
+.card:hover{box-shadow:0 6px 18px rgba(47,95,208,.10);transform:translateY(-2px)}
+.card .t{font-size:14.5px;font-weight:600;line-height:1.55}
+.meta{font-size:12px;color:#9ca3af;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#eef3fe;color:#2f5fd0}
+.tag.manual{background:#f3f4f6;color:#6b7280}
+.empty{grid-column:1/-1;text-align:center;color:#9ca3af;font-size:13px;padding:60px 0}
+.empty b{display:block;font-size:15px;color:#6b7280;margin-bottom:8px}
+.mask{position:fixed;inset:0;background:rgba(17,24,39,.35);display:none;align-items:center;justify-content:center}
+.mask.on{display:flex}
+.modal{width:520px;background:#fff;border-radius:14px;padding:24px 26px}
+.modal h2{font-size:16px;margin-bottom:18px}
+label{display:block;font-size:13px;color:#4b5563;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit}
+textarea{height:105px;resize:none}
+.err{color:#b91c1c;font-size:12.5px;margin-top:10px;display:none}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.ghost{background:#fff;border:1px solid #e5e7eb;color:#6b7280;border-radius:8px;padding:9px 20px;font-size:14px;cursor:pointer}
+.ok{position:fixed;right:26px;bottom:26px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;padding:10px 16px;border-radius:8px;font-size:13px;display:none;box-shadow:0 6px 18px rgba(4,120,87,.12)}
+</style></head><body>
+<div class="top"><div class="logo">SmartNote AI<span>AI 学习笔记助手 · 基础功能版 v0.2</span></div><div class="right">🔍 搜索　⚙ 设置　👤 张同学</div></div>
+<div class="wrap">
+  <div class="side"><h3>我的课程</h3><div id="courses"></div><div class="add" onclick="addCourse()">＋ 新建课程</div></div>
+  <div class="main">
+    <div class="bar"><input class="search" id="kw" placeholder="搜索笔记标题…" oninput="loadNotes()"><button class="btn" onclick="openModal()">＋ 新建笔记</button></div>
+    <div class="grid" id="list"></div>
+  </div>
+</div>
+<div class="mask" id="mask"><div class="modal">
+  <h2>新建笔记</h2>
+  <label>笔记标题</label><input id="ntitle" placeholder="例如：计算机网络 第5讲 - TCP 拥塞控制">
+  <label>所属课程</label><select id="ncourse"></select>
+  <label>正文</label><textarea id="ncontent" placeholder="输入笔记内容…"></textarea>
+  <div class="err" id="nerr"></div>
+  <div class="acts"><button class="ghost" onclick="closeModal()">取消</button><button class="btn" onclick="createNote()">保存</button></div>
+</div></div>
+<div class="ok" id="ok">✓ 已保存</div>
+<script>
+let currentCourse = null;
+async function loadCourses(){
+  const r = await fetch('/api/courses'); const data = await r.json();
+  const box = document.getElementById('courses');
+  box.innerHTML = `<div class="course ${currentCourse===null?'active':''}" onclick="selectCourse(null)">📁 全部笔记<span class="n">${data.reduce((a,b)=>a+b.note_count,0)}</span></div>` +
+    data.map(c=>`<div class="course ${currentCourse===c.id?'active':''}" onclick="selectCourse(${c.id})">📁 ${c.name}<span class="n">${c.note_count}</span></div>`).join('');
+  const sel = document.getElementById('ncourse');
+  sel.innerHTML = data.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+}
+function selectCourse(id){ currentCourse = id; loadCourses(); loadNotes(); }
+async function loadNotes(){
+  const kw = document.getElementById('kw').value.trim();
+  let url = '/api/notes?';
+  if(currentCourse) url += 'course_id='+currentCourse+'&';
+  if(kw) url += 'keyword='+encodeURIComponent(kw);
+  const data = await (await fetch(url)).json();
+  const list = document.getElementById('list');
+  if(!data.length){ list.innerHTML = '<div class="empty"><b>没有找到相关笔记</b>试试更换关键词，或点击右上角“新建笔记”</div>'; return; }
+  list.innerHTML = data.map(n=>`<div class="card" onclick="location.href='/detail?id=${n.id}'">
+    <div class="t">${n.title}</div>
+    <div class="meta"><span class="tag ${n.is_ai_generated?'':'manual'}">${n.is_ai_generated?'AI 生成':'手动编辑'}</span><span>${n.course_name}</span></div></div>`).join('');
+}
+function openModal(){ document.getElementById('mask').classList.add('on'); document.getElementById('nerr').style.display='none'; }
+function closeModal(){ document.getElementById('mask').classList.remove('on'); }
+async function createNote(){
+  const title = document.getElementById('ntitle').value.trim();
+  const err = document.getElementById('nerr');
+  if(!title){ err.textContent='请输入笔记标题'; err.style.display='block'; return; }
+  const body = {course_id: +document.getElementById('ncourse').value, title, content: document.getElementById('ncontent').value};
+  const r = await fetch('/api/notes', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if(!r.ok){ const e = await r.json(); err.textContent = e.detail || '保存失败'; err.style.display='block'; return; }
+  closeModal(); document.getElementById('ntitle').value=''; document.getElementById('ncontent').value='';
+  const ok=document.getElementById('ok'); ok.style.display='block'; setTimeout(()=>ok.style.display='none',1500);
+  loadCourses(); loadNotes();
+}
+async function addCourse(){
+  const name = prompt('课程名称'); if(!name) return;
+  const r = await fetch('/api/courses', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name})});
+  if(!r.ok){ const e = await r.json(); alert(e.detail); return; }
+  loadCourses();
+}
+loadCourses(); loadNotes();
+</script></body></html>

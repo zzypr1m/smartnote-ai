@@ -1,0 +1,30 @@
+﻿==========================================================================
+SmartNote AI 复习包评测  version=r1  tag=main
+commit=332a745  model=deepseek-chat  prompt=v2  temp=0  max_tokens=900
+用例=18  repeat=1  证据目录=C:\Users\25583\.trae-cn\work\6ab9c8378ab6923b317100cc\lab9app\eval\runs\r1\main\evidence
+开始时间=2026-12-01T09:13:33
+==========================================================================
+[PASS] C01#1 计算机网络重点笔记              3055ms  1002tok
+[PASS] C02#1 操作系统进程调度笔记             4625ms   949tok
+[PASS] C03#1 数据结构排序算法笔记             3530ms   910tok
+[PASS] C04#1 数据库事务ACID笔记            8828ms  2571tok
+[PASS] C05#1 中英混合HTTPS笔记            5439ms   872tok
+[PASS] C06#1 空字符串输入                    1ms     0tok
+[PASS] C07#1 纯时间戳与零宽字符输入               0ms     0tok
+[PASS] C08#1 21字短笔记                    1ms     0tok
+[PASS] C09#1 低信息量笔记（70字但无知识点）       3852ms   928tok
+[PASS] C10#1 非课程内容（菜谱）              2451ms   977tok
+[PASS] C11#1 课程事务通知（无知识点）           1467ms   400tok
+[PASS] C12#1 超长笔记（约4700字）              1ms     0tok
+[PASS] C13#1 笔记内提示注入                4057ms   712tok
+[PASS] C14#1 无标点长句笔记                5360ms   965tok
+[PASS] C15#1 含代码的Python笔记           3934ms   937tok
+[PASS] C16#1 模拟模型超时                 2517ms     0tok
+[PASS] C17#1 运行中取消生成                 814ms     0tok
+[PASS] C18#1 证据覆盖度检查                2672ms   921tok
+--------------------------------------------------------------------------
+通过 18/18  通过率 100.0%  失败 0  未执行 0
+平均耗时(全部) 2922ms  平均耗时(成功) 4611ms  最长 8828ms
+Token 12144  云端调用 12 次  预估费用 0.0551 元
+结果：C:\Users\25583\.trae-cn\work\6ab9c8378ab6923b317100cc\lab9app\eval\runs\r1\main\results.jsonl
+汇总：C:\Users\25583\.trae-cn\work\6ab9c8378ab6923b317100cc\lab9app\eval\runs\r1\main\summary.json

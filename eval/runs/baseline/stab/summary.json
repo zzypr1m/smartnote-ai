@@ -1,0 +1,50 @@
+{
+  "total_cases": 9,
+  "executed": 9,
+  "passed": 6,
+  "failed": 3,
+  "not_run": [],
+  "pass_rate": 66.7,
+  "pass_rate_executed": 66.7,
+  "avg_latency_ms_all": 3010,
+  "avg_latency_ms_ok": 3010,
+  "max_latency_ms": 4184,
+  "total_tokens": 25176,
+  "prompt_tokens": 20667,
+  "completion_tokens": 4509,
+  "cloud_calls": 9,
+  "cost_estimate_cny": 0.0774,
+  "by_category": {
+    "正常": {
+      "total": 3,
+      "pass": 3
+    },
+    "边界": {
+      "total": 3,
+      "pass": 0
+    },
+    "异常": {
+      "total": 3,
+      "pass": 3
+    }
+  },
+  "failed_cases": [
+    "C12",
+    "C12",
+    "C12"
+  ],
+  "version": "baseline",
+  "tag": "stab",
+  "started_at": "2026-12-01T09:18:17",
+  "ended_at": "2026-12-01T09:18:47",
+  "model": "deepseek-chat",
+  "prompt_version": "v2",
+  "temperature": 0,
+  "max_tokens": 900,
+  "max_retry": 1,
+  "min_input_chars": 60,
+  "max_input_chars": 4000,
+  "commit": "332a745",
+  "interrupted": false,
+  "price_note": "按 deepseek-chat 公开价估算：输入0.002元/千token，输出0.008元/千token"
+}

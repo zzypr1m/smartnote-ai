@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>笔记详情 - SmartNote AI</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f7f8fa;color:#1f2937;min-height:100vh}
+.top{height:60px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 26px;justify-content:space-between}
+.logo{font-size:19px;font-weight:700;color:#2f5fd0}.logo span{font-size:12px;color:#9ca3af;font-weight:400;margin-left:8px}
+.back{font-size:13px;color:#2f5fd0;text-decoration:none}
+.page{max-width:940px;margin:26px auto 60px;padding:0 20px}
+.panel{background:#fff;border:1px solid #e9ecf2;border-radius:12px;padding:26px 30px;margin-bottom:20px}
+.meta{font-size:12px;color:#9ca3af;display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#eef3fe;color:#2f5fd0}
+.tag.manual{background:#f3f4f6;color:#6b7280}
+.tag.warn{background:#fff7ed;color:#c2410c}
+.tag.ok{background:#ecfdf5;color:#047857}
+h1{font-size:21px;line-height:1.5;margin-bottom:10px}
+.content{font-size:14.5px;line-height:2;color:#374151;white-space:pre-wrap;border-top:1px solid #f1f3f7;padding-top:16px}
+.toolbar{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{background:#2f5fd0;color:#fff;border:none;border-radius:9px;height:38px;padding:0 20px;font-size:14px;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.ghost{background:#fff;border:1px solid #e5e7eb;color:#6b7280;border-radius:9px;height:38px;padding:0 20px;font-size:14px;cursor:pointer}
+.danger{background:#fff;border:1px solid #fecaca;color:#b91c1c;border-radius:9px;height:38px;padding:0 20px;font-size:14px;cursor:pointer}
+.small{height:32px;padding:0 14px;font-size:13px}
+input,textarea{width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;margin-bottom:14px}
+textarea{height:260px;resize:vertical;line-height:1.9}
+label{display:block;font-size:13px;color:#4b5563;margin:10px 0 6px}
+.err{color:#b91c1c;font-size:13px;margin-top:6px}
+.ok{position:fixed;right:26px;top:76px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;padding:10px 16px;border-radius:8px;font-size:13px;display:none;z-index:20}
+.center{text-align:center;padding:70px 0}
+.center b{display:block;font-size:17px;color:#6b7280;margin-bottom:10px}
+.center p{font-size:13.5px;color:#9ca3af;margin-bottom:20px}
+.hide{display:none}
+.ai-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #f1f3f7;padding-bottom:16px;margin-bottom:18px}
+.ai-head h2{font-size:17px;margin-bottom:6px}
+.ai-sub{font-size:12.5px;color:#9ca3af;line-height:1.8}
+.ai-actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.state{padding:18px 20px;border-radius:10px;background:#f8faff;border:1px solid #e3eafd;font-size:13.5px;color:#374151;line-height:1.9}
+.state .spin{display:inline-block;width:14px;height:14px;border:2px solid #c7d2e5;border-top-color:#2f5fd0;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.state b{color:#2f5fd0}
+.state.error{background:#fef2f2;border-color:#fecaca}
+.state.error b{color:#b91c1c}
+.state.cancel{background:#f9fafb;border-color:#e5e7eb}
+.hint{font-size:12.5px;color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 14px;margin-bottom:14px;line-height:1.8}
+.pack-title{font-size:15px;margin:4px 0 14px;color:#111827}
+.pack-title span{font-size:12px;color:#9ca3af;font-weight:400;margin-left:8px}
+.sec{margin-bottom:20px}
+.sec h4{font-size:13.5px;color:#2f5fd0;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec h4 em{font-style:normal;font-size:11px;color:#9ca3af;font-weight:400}
+.item{font-size:14px;line-height:1.95;color:#374151;padding:8px 0 8px 14px;border-left:2px solid #eef3fe;margin-bottom:6px}
+.ev{display:inline-flex;gap:4px;margin-left:6px;vertical-align:1px;flex-wrap:wrap}
+.chip{font-size:11px;padding:2px 7px;border-radius:10px;background:#eef3fe;color:#2f5fd0;cursor:pointer;border:1px solid #dbe6fd}
+.chip:hover{background:#dfe9fd}
+.term-row{display:flex;gap:12px;font-size:14px;line-height:1.9;padding:7px 0;border-bottom:1px dashed #f1f3f7}
+.term-row b{color:#111827;min-width:86px;font-weight:600}
+.term-row span{color:#4b5563;flex:1}
+.cardq{font-size:14px;line-height:1.8;color:#111827;font-weight:600;margin-top:12px}
+.cardq .q{color:#2f5fd0;margin-right:4px}
+.carda{font-size:13.5px;line-height:1.9;color:#4b5563;padding-left:20px}
+.evbox{background:#fbfcfe;border:1px solid #eef1f6;border-radius:10px;padding:14px 16px}
+.evline{font-size:12.5px;line-height:1.9;color:#4b5563;padding:4px 6px;border-radius:6px;transition:.2s}
+.evline.hl{background:#fff7d6;color:#92400e}
+.evline b{color:#2f5fd0;margin-right:6px}
+.editgrid input{margin-bottom:8px}
+.editrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.editrow input{margin-bottom:0}
+.editrow .idx{font-size:10.5px;color:#9ca3af;width:20px;text-align:right;flex-shrink:0}
+.demo{font-size:12px;color:#9ca3af;margin-top:14px;border-top:1px dashed #eef1f6;padding-top:12px;line-height:2}
+.demo a{color:#9ca3af;text-decoration:underline;margin-right:14px;cursor:pointer}
+</style></head><body>
+<div class="top"><div class="logo">SmartNote AI<span>笔记详情 · AI 复习包</span></div><a class="back" href="/">← 返回笔记列表</a></div>
+<div class="page">
+  <div class="panel" id="view">
+    <div class="meta"><span class="tag" id="tag">AI 生成</span><span id="course">—</span><span id="updated">—</span></div>
+    <h1 id="title">加载中…</h1>
+    <div class="content" id="content"></div>
+    <div class="toolbar">
+      <button class="btn" onclick="toEdit()">编辑笔记</button>
+      <button class="danger" onclick="removeNote()">删除</button>
+    </div>
+    <div class="err" id="viewerr"></div>
+  </div>
+
+  <div class="panel" id="ai">
+    <div class="ai-head">
+      <div>
+        <h2>AI 复习包</h2>
+        <div class="ai-sub">摘要在 3—5 条，术语与卡片各至少 3 条；每条结论都标注原文证据编号。<br>笔记正文需 60—4000 字。生成过程可取消；刷新页面后会恢复当前任务状态。</div>
+      </div>
+      <div class="ai-actions" id="aiActions"></div>
+    </div>
+    <div id="aiBody"></div>
+    <div class="demo">演示用：
+      <a onclick="generate('timeout')">模拟 AI 不可用</a>
+      <a onclick="generate('slow')">模拟慢响应</a>
+    </div>
+  </div>
+
+  <div class="panel hide" id="edit">
+    <label>笔记标题</label><input id="etitle">
+    <label>正文</label><textarea id="econtent"></textarea>
+    <div class="err" id="eerr"></div>
+    <div class="toolbar">
+      <button class="btn" onclick="saveNote()">保存修改</button>
+      <button class="ghost" onclick="cancelEdit()">取消</button>
+    </div>
+  </div>
+
+  <div class="panel hide" id="notfound">
+    <div class="center"><b>笔记不存在或已被删除</b><p>请返回列表选择其他笔记。</p><a class="btn" style="display:inline-block;line-height:38px;text-decoration:none" href="/">返回列表</a></div>
+  </div>
+</div>
+<div class="ok" id="ok">✓ 修改已保存</div>
+<script>
+const noteId = new URLSearchParams(location.search).get('id');
+let note = null, aiState = null, activeTask = null, pollTimer = null, tickTimer = null, editingPack = false;
+const TERMINAL = ['succeeded','failed','cancelled'];
+
+function toast(msg){ const ok=document.getElementById('ok'); ok.textContent=msg; ok.style.display='block'; setTimeout(()=>ok.style.display='none',1900); }
+function esc(text){ return String(text==null?'':text).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function loadNote(){
+  const r = await fetch('/api/notes/' + noteId);
+  if(!r.ok){ document.getElementById('view').classList.add('hide'); document.getElementById('ai').classList.add('hide'); document.getElementById('notfound').classList.remove('hide'); return; }
+  note = await r.json();
+  document.getElementById('title').textContent = note.title;
+  document.getElementById('content').textContent = note.content || '（暂无正文）';
+  document.getElementById('course').textContent = note.course_name;
+  document.getElementById('updated').textContent = '更新于 ' + note.updated_at;
+  const tag = document.getElementById('tag');
+  tag.textContent = note.is_ai_generated ? 'AI 生成' : '手动编辑';
+  tag.className = 'tag' + (note.is_ai_generated ? '' : ' manual');
+}
+
+async function loadAI(){
+  const r = await fetch('/api/notes/' + noteId + '/ai-state');
+  if(!r.ok) return;
+  aiState = await r.json();
+  const task = aiState.task;
+  if(task && !TERMINAL.includes(task.status)){
+    activeTask = task.task_no; startTicking(task); startPolling(task.task_no);
+  } else {
+    activeTask = null; stopTimers();
+  }
+  renderAI();
+}
+
+function renderAI(){
+  const task = aiState && aiState.task, pack = aiState && aiState.pack;
+  const chars = (aiState && aiState.note && aiState.note.input_chars) || 0;
+  const minChars = (aiState && aiState.note && aiState.note.min_input_chars) || 60;
+  const tooShort = chars < minChars;
+  const body = document.getElementById('aiBody'), actions = document.getElementById('aiActions');
+  body.innerHTML = ''; actions.innerHTML = '';
+  editingPack = false;
+
+  actions.innerHTML = `<button class="btn small" id="genBtn" onclick="generate('none')">${pack?'重新生成':'生成复习包'}</button>`;
+
+  if(task && !TERMINAL.includes(task.status)) body.innerHTML += processingHtml(task);
+  if(task && task.status === 'failed') body.innerHTML += errorHtml(task);
+  if(task && task.status === 'cancelled') body.innerHTML += cancelHtml(task);
+  if(pack){
+    body.innerHTML += staleHtml(task, pack) + packHtml(pack, task);
+    actions.innerHTML = `<button class="btn small" onclick="startEditPack()">编辑复习包</button>` +
+      `<button class="ghost small" onclick="manualHandoff()">转人工</button>` +
+      `<button class="danger small" onclick="abandonPack()">放弃结果</button>` +
+      `<button class="btn small" id="genBtn" onclick="generate('none')">重新生成</button>`;
+  }
+  if(!task && !pack) body.innerHTML = emptyHtml(chars, minChars, tooShort);
+
+  const gen = document.getElementById('genBtn');
+  if(gen){
+    if(tooShort){ gen.disabled = true; gen.textContent = `正文不足${minChars}字`; }
+    gen.onclick = ()=>generate('none');
+  }
+}
+
+function emptyHtml(chars, minChars, tooShort){
+  const gap = `<br>当前笔记 ${chars} 字，` + (tooShort
+    ? `<b style="color:#c2410c">还差 ${minChars - chars} 字才能生成</b>，可先点击“编辑笔记”补充内容。`
+    : `满足最少 ${minChars} 字的要求。`);
+  return `<div class="state"><b>尚未生成复习包。</b>${gap}<br>点击右上角“生成复习包”，AI 会把笔记整理为摘要、术语和复习卡片，并为每条结论标注原文证据编号。</div>`;
+}
+function processingHtml(task){
+  const wait = task.status === 'queued' ? '任务已提交，等待开始…' : '正在调用模型整理笔记，请稍候…';
+  return `<div class="state" id="proc"><span class="spin"></span><b>处理中</b> · ${wait}
+    <div style="margin-top:8px;color:#6b7280">任务号 ${esc(task.task_no)}　已等待 <span id="elapsed">0</span> 秒
+    ${task.cancel_requested?'　<span style="color:#c2410c">正在取消，等待当前模型调用结束</span>':''}</div>
+    <div style="margin-top:6px;color:#9ca3af">无法获知模型真实进度，因此只显示状态和等待时间，不显示百分比。</div>
+    <div style="margin-top:10px"><button class="ghost small" onclick="cancelTask()">取消生成</button></div></div>`;
+}
+function errorHtml(task){
+  const err = task.error || {};
+  const kind = err.kind === 'timeout' ? '模型超时 / 服务不可用' : (err.kind === 'invalid_output' ? '输出未通过校验' : '生成失败');
+  return `<div class="state error"><b>${kind}</b><br>${esc(err.message || '未知错误')}
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="ghost small" onclick="generate('none')">重试</button>
+      <button class="ghost small" onclick="useFallback()">使用规则结果（不调用模型）</button>
+      <button class="ghost small" onclick="manualHandoff()">转人工处理</button>
+    </div>
+    <div style="margin-top:8px;color:#9ca3af">重试不会覆盖已保存的旧复习包，只有新结果成功后才替换。</div></div>`;
+}
+function cancelHtml(task){
+  return `<div class="state cancel"><b>已取消</b><br>${esc((task.error||{}).message || '任务已取消，未保存任何结果。')}
+    <div style="margin-top:10px"><button class="ghost small" onclick="generate('none')">重新生成</button></div></div>`;
+}
+function staleHtml(task, pack){
+  if(!task || task.status !== 'succeeded' || !pack || task.task_no !== pack.task_no) return '';
+  const noteVersion = aiState.note && aiState.note.updated_at;
+  if(noteVersion && task.note_version && noteVersion !== task.note_version){
+    return `<div class="hint">笔记在本次生成后又被修改过，当前复习包可能已过期，建议重新生成。</div>`;
+  }
+  return '';
+}
+function packHtml(pack, task){
+  const p = pack.payload || {};
+  const source = pack.source === 'fallback' ? '规则降级' : (pack.source === 'ai_edited' ? '人工编辑' : 'AI 生成');
+  const cls = pack.source === 'fallback' ? 'tag warn' : (pack.source === 'ai_edited' ? 'tag manual' : 'tag ok');
+  const matched = task && pack.task_no && task.task_no === pack.task_no ? task : null;
+  const result = (matched && matched.result) || {};
+  const meta = [];
+  if(pack.task_no) meta.push('任务号 ' + pack.task_no);
+  if(result.latency_ms) meta.push('耗时 ' + (result.latency_ms/1000).toFixed(1) + ' 秒');
+  if(result.usage && result.usage.total_tokens) meta.push('Token ' + result.usage.total_tokens);
+  if(pack.edited) meta.push('已人工修改');
+  const evidence = result.evidence || [];
+  const evMap = {};
+  evidence.forEach(e=>{ evMap[e.id] = e.text; });
+  if(pack.source === 'fallback'){
+    meta.push('模型不可用时的本地规则结果，请核对');
+  }
+  let html = `<div class="pack-title">${esc(p.title || '课程笔记复习包')}<span>${esc(meta.join('　·　'))}</span></div>`;
+  html += `<div class="sec"><h4>摘要要点 <em>${(p.summary||[]).length} 条</em><span class="${cls}" style="margin-left:auto">${source}</span></h4>`;
+  (p.summary||[]).forEach((item,i)=>{
+    html += `<div class="item">${i+1}. ${esc(item.point)}${chips(item.evidence)}</div>`;
+  });
+  html += `</div>`;
+  html += `<div class="sec"><h4>术语表 <em>${(p.terms||[]).length} 条</em></h4>`;
+  (p.terms||[]).forEach(t=>{
+    html += `<div class="term-row"><b>${esc(t.term)}</b><span>${esc(t.definition)}${chips(t.evidence)}</span></div>`;
+  });
+  html += `</div>`;
+  html += `<div class="sec"><h4>复习卡片 <em>${(p.cards||[]).length} 张</em></h4>`;
+  (p.cards||[]).forEach(c=>{
+    html += `<div class="cardq"><span class="q">Q</span>${esc(c.question)}${chips(c.evidence)}</div><div class="carda">A：${esc(c.answer)}</div>`;
+  });
+  html += `</div>`;
+  if(p.note){ html += `<div class="hint">${esc(p.note)}</div>`; }
+  if(evidence.length){
+    html += `<div class="sec"><h4>原文证据 <em>点击编号可定位</em></h4><div class="evbox">`;
+    evidence.forEach(e=>{ html += `<div class="evline" id="ev-${e.id}"><b>${e.id}</b>${esc(e.text)}</div>`; });
+    html += `</div></div>`;
+  }
+  return html;
+}
+function chips(ids){
+  if(!ids || !ids.length) return '';
+  return `<span class="ev">${ids.map(id=>`<span class="chip" onclick="jump('${id}')">${id}</span>`).join('')}</span>`;
+}
+function jump(id){
+  const el = document.getElementById('ev-' + id);
+  if(!el) return;
+  document.querySelectorAll('.evline.hl').forEach(n=>n.classList.remove('hl'));
+  el.classList.add('hl'); el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+async function generate(simulate){
+  const btn = document.getElementById('genBtn');
+  if(btn){ btn.disabled = true; btn.textContent = '提交中…'; }
+  try{
+    const r = await fetch(`/api/notes/${noteId}/ai-task`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({simulate})});
+    const data = await r.json();
+    if(!r.ok){
+      document.getElementById('aiBody').innerHTML = `<div class="state error"><b>无法开始生成</b><br>${esc(data.detail || '请求失败')}<div style="margin-top:10px"><button class="ghost small" onclick="loadAI()">返回</button></div></div>`;
+      document.getElementById('aiActions').innerHTML = '';
+      return;
+    }
+    activeTask = data.task.task_no;
+    if(data.duplicate) toast('该笔记已有进行中的任务，已恢复同一任务');
+    await loadAI();
+  }catch(e){
+    document.getElementById('aiBody').innerHTML = `<div class="state error"><b>网络中断</b><br>无法连接服务，请检查后端是否运行。`;
+  }
+}
+
+function startPolling(taskNo){
+  if(pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async ()=>{
+    if(!activeTask) return stopTimers();
+    const r = await fetch('/api/ai/tasks/' + encodeURIComponent(taskNo));
+    if(!r.ok) return;
+    const task = await r.json();
+    if(!activeTask || task.task_no !== activeTask || task.note_id !== note.id) return;
+    if(TERMINAL.includes(task.status)){
+      stopTimers();
+      const msg = task.status === 'succeeded' ? '复习包已生成并保存' : (task.status === 'cancelled' ? '任务已取消' : '生成失败，已保留旧结果');
+      await loadAI(); toast(msg);
+    } else {
+      const box = document.getElementById('proc');
+      if(box && task.status === 'running' && box.textContent.includes('等待开始')) loadAI();
+    }
+  }, 800);
+}
+function startTicking(task){
+  if(tickTimer) clearInterval(tickTimer);
+  const base = task.started_at ? new Date(task.started_at.replace(' ','T')).getTime() : Date.now();
+  tickTimer = setInterval(()=>{
+    const el = document.getElementById('elapsed');
+    if(!el) return;
+    const seconds = Math.max(0, Math.round((Date.now() - base)/1000));
+    el.textContent = seconds;
+  }, 500);
+}
+function stopTimers(){ if(pollTimer) clearInterval(pollTimer); if(tickTimer) clearInterval(tickTimer); pollTimer = tickTimer = null; }
+
+async function cancelTask(){
+  if(!activeTask) return;
+  const r = await fetch('/api/ai/tasks/' + encodeURIComponent(activeTask) + '/cancel', {method:'POST'});
+  if(r.ok){ await loadAI(); toast('已请求取消'); }
+}
+async function useFallback(){
+  const task = aiState && aiState.task; if(!task) return;
+  const r = await fetch('/api/ai/tasks/' + encodeURIComponent(task.task_no) + '/fallback', {method:'POST'});
+  const data = await r.json();
+  if(!r.ok){ alert(data.detail || '降级失败'); return; }
+  await loadAI(); toast('已使用规则结果（未经模型整理）');
+}
+
+function startEditPack(){
+  if(editingPack) return;
+  editingPack = true;
+  const p = aiState.pack.payload;
+  const body = document.getElementById('aiBody');
+  let html = `<div class="state">正在编辑复习包。保存后标记为“人工编辑”，AI 原始证据编号保持不变。</div><div class="sec"><h4>摘要要点</h4><div class="editgrid">`;
+  (p.summary||[]).forEach((item,i)=>{
+    html += `<div class="editrow"><span class="idx">${i+1}</span><input id="es-${i}" value="${esc(item.point)}"><span class="chip">${(item.evidence||[]).join(' ')}</span></div>`;
+  });
+  html += `</div></div><div class="sec"><h4>术语表</h4><div class="editgrid">`;
+  (p.terms||[]).forEach((t,i)=>{
+    html += `<div class="editrow"><span class="idx">${i+1}</span><input id="et-${i}" value="${esc(t.term)}"><input id="ed-${i}" value="${esc(t.definition)}"><span class="chip">${(t.evidence||[]).join(' ')}</span></div>`;
+  });
+  html += `</div></div><div class="sec"><h4>复习卡片</h4><div class="editgrid">`;
+  (p.cards||[]).forEach((c,i)=>{
+    html += `<div class="editrow"><span class="idx">${i+1}</span><input id="eq-${i}" value="${esc(c.question)}"><input id="ea-${i}" value="${esc(c.answer)}"><span class="chip">${(c.evidence||[]).join(' ')}</span></div>`;
+  });
+  html += `</div></div><div class="toolbar"><button class="btn small" onclick="saveEditedPack()">保存修改</button><button class="ghost small" onclick="renderAI()">取消编辑</button></div>`;
+  body.innerHTML = html;
+  document.getElementById('aiActions').innerHTML = '';
+}
+async function saveEditedPack(){
+  const p = JSON.parse(JSON.stringify(aiState.pack.payload));
+  p.summary.forEach((item,i)=>{ const v=document.getElementById('es-'+i); if(v) item.point=v.value.trim() || item.point; });
+  p.terms.forEach((item,i)=>{ const a=document.getElementById('et-'+i), b=document.getElementById('ed-'+i); if(a) item.term=a.value.trim() || item.term; if(b) item.definition=b.value.trim() || item.definition; });
+  p.cards.forEach((item,i)=>{ const a=document.getElementById('eq-'+i), b=document.getElementById('ea-'+i); if(a) item.question=a.value.trim() || item.question; if(b) item.answer=b.value.trim() || item.answer; });
+  const r = await fetch('/api/notes/' + noteId + '/review-pack', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(p)});
+  const data = await r.json();
+  if(!r.ok){ alert(data.detail || '保存失败'); return; }
+  await loadAI(); toast('复习包修改已保存');
+}
+async function manualHandoff(){
+  if(!confirm('转为人工处理会放弃当前AI复习包（如有），并打开笔记正文编辑。确定继续？')) return;
+  if(aiState && aiState.pack){
+    await fetch('/api/notes/' + noteId + '/review-pack', {method:'DELETE'});
+  }
+  await loadAI(); toEdit(); toast('已转人工处理，可直接编辑笔记');
+}
+async function abandonPack(){
+  if(!confirm('确定放弃当前复习包？该操作不会删除笔记原文。')) return;
+  const r = await fetch('/api/notes/' + noteId + '/review-pack', {method:'DELETE'});
+  const data = await r.json();
+  if(!r.ok){ alert(data.detail || '操作失败'); return; }
+  await loadAI(); toast('已放弃复习包');
+}
+
+function toEdit(){
+  document.getElementById('etitle').value = note.title;
+  document.getElementById('econtent').value = note.content;
+  document.getElementById('eerr').textContent = '';
+  document.getElementById('view').classList.add('hide');
+  document.getElementById('ai').classList.add('hide');
+  document.getElementById('edit').classList.remove('hide');
+}
+function cancelEdit(){
+  document.getElementById('edit').classList.add('hide');
+  document.getElementById('view').classList.remove('hide');
+  document.getElementById('ai').classList.remove('hide');
+}
+async function saveNote(){
+  const title = document.getElementById('etitle').value.trim();
+  const err = document.getElementById('eerr');
+  if(!title){ err.textContent='标题不能为空'; return; }
+  const r = await fetch('/api/notes/' + noteId, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title, content: document.getElementById('econtent').value})});
+  if(!r.ok){ const e = await r.json(); err.textContent = e.detail || '保存失败'; return; }
+  note = await r.json();
+  await loadNote(); cancelEdit(); toast('笔记修改已保存');
+  await loadAI();
+}
+async function removeNote(){
+  if(!confirm('确定删除该笔记？')) return;
+  const r = await fetch('/api/notes/' + noteId, {method:'DELETE'});
+  if(!r.ok){ const e = await r.json(); document.getElementById('viewerr').textContent = e.detail || '删除失败'; return; }
+  location.href = '/';
+}
+
+(async ()=>{ await loadNote(); if(note){ await loadAI(); } })();
+</script></body></html>

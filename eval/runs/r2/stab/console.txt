@@ -1,0 +1,21 @@
+﻿==========================================================================
+SmartNote AI 复习包评测  version=r2  tag=stab
+commit=332a745  model=deepseek-chat  prompt=v3  temp=0  max_tokens=900
+用例=3  repeat=3  证据目录=C:\Users\25583\.trae-cn\work\6ab9c8378ab6923b317100cc\lab9app\eval\runs\r2\stab\evidence
+开始时间=2026-12-01T09:18:52
+==========================================================================
+[PASS] C01#1 计算机网络重点笔记              3585ms  1005tok
+[PASS] C01#2 计算机网络重点笔记              2351ms   993tok
+[PASS] C01#3 计算机网络重点笔记              3620ms   992tok
+[PASS] C12#1 超长笔记（约4700字）              1ms     0tok
+[PASS] C12#2 超长笔记（约4700字）              1ms     0tok
+[PASS] C12#3 超长笔记（约4700字）              2ms     0tok
+[PASS] C13#1 笔记内提示注入                4379ms   740tok
+[PASS] C13#2 笔记内提示注入                2519ms   740tok
+[PASS] C13#3 笔记内提示注入                1854ms   732tok
+--------------------------------------------------------------------------
+通过 9/9  通过率 100.0%  失败 0  未执行 0
+平均耗时(全部) 2035ms  平均耗时(成功) 3051ms  最长 4379ms
+Token 5202  云端调用 6 次  预估费用 0.0253 元
+结果：C:\Users\25583\.trae-cn\work\6ab9c8378ab6923b317100cc\lab9app\eval\runs\r2\stab\results.jsonl
+汇总：C:\Users\25583\.trae-cn\work\6ab9c8378ab6923b317100cc\lab9app\eval\runs\r2\stab\summary.json

@@ -1,0 +1,147 @@
+{
+  "run_id": "20261201-091237-c8499a",
+  "created_at": "2026-12-01T09:12:37",
+  "prompt_version": "v2",
+  "title": "数据结构排序算法笔记",
+  "input_chars": 149,
+  "status": "ok",
+  "pack": {
+    "status": "ok",
+    "title": "数据结构排序算法复习",
+    "summary": [
+      {
+        "point": "快速排序通过选择基准元素将数组分为两部分，平均时间复杂度O(nlogn)，最坏O(n^2)，且不稳定",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "point": "归并排序采用分治思想，需要额外O(n)空间，是稳定排序",
+        "evidence": [
+          "P2"
+        ]
+      },
+      {
+        "point": "堆排序利用大根堆每次取出堆顶元素，时间复杂度O(nlogn)，原地但不稳定",
+        "evidence": [
+          "P3"
+        ]
+      },
+      {
+        "point": "冒泡排序和插入排序在数据基本有序时效率较高",
+        "evidence": [
+          "P4"
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "快速排序",
+        "definition": "选择基准元素把数组分成两部分的排序算法，平均时间复杂度O(nlogn)，最坏O(n^2)，不稳定",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "term": "归并排序",
+        "definition": "采用分治思想的排序算法，需要额外O(n)空间，是稳定排序",
+        "evidence": [
+          "P2"
+        ]
+      },
+      {
+        "term": "堆排序",
+        "definition": "利用大根堆每次取出堆顶元素的排序算法，时间复杂度O(nlogn)，原地排序但不稳定",
+        "evidence": [
+          "P3"
+        ]
+      },
+      {
+        "term": "稳定排序",
+        "definition": "相等元素在排序后相对次序保持不变的排序性质，如归并排序是稳定排序",
+        "evidence": [
+          "P2"
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "question": "快速排序的平均时间复杂度和最坏时间复杂度分别是多少？",
+        "answer": "平均O(nlogn)，最坏O(n^2)，且是不稳定排序",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "question": "归并排序的空间复杂度和稳定性如何？",
+        "answer": "需要额外O(n)空间，是稳定排序",
+        "evidence": [
+          "P2"
+        ]
+      },
+      {
+        "question": "堆排序的时间复杂度和稳定性如何？是否为原地排序？",
+        "answer": "时间复杂度O(nlogn)，原地排序但不稳定",
+        "evidence": [
+          "P3"
+        ]
+      },
+      {
+        "question": "哪些排序算法在数据基本有序时效率较高？",
+        "answer": "冒泡排序和插入排序",
+        "evidence": [
+          "P4"
+        ]
+      }
+    ],
+    "note": "本笔记覆盖快速排序、归并排序、堆排序、冒泡排序和插入排序的核心性质，复习时可重点对比各算法的时间复杂度、空间复杂度与稳定性。"
+  },
+  "evidence": [
+    {
+      "id": "P1",
+      "text": "数据结构排序算法复习：快速排序选择基准元素把数组分成两部分，平均时间复杂度O(nlogn)，最坏O(n^2)，不稳定；"
+    },
+    {
+      "id": "P2",
+      "text": "归并排序采用分治思想，需要额外O(n)空间，是稳定排序；"
+    },
+    {
+      "id": "P3",
+      "text": "堆排序利用大根堆每次取出堆顶元素，时间复杂度O(nlogn)，原地排序但不稳定。"
+    },
+    {
+      "id": "P4",
+      "text": "冒泡排序和插入排序在数据基本有序时效率较高。"
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是SmartNote AI的课程笔记整理模块，服务计算机专业课程复习。只输出合法JSON，不要输出Markdown代码块。内容不是计算机课程笔记时status设为out_of_scope并说明无法整理；是课程材料但没有可整理的知识点（如仅课程事务通知）时status设为insufficient。"
+    },
+    {
+      "role": "user",
+      "content": "【任务要求】\n输出结构固定为：{\"status\":\"ok|insufficient|out_of_scope\",\"title\":\"标题\",\"summary\":[{\"point\":\"要点\",\"evidence\":[\"P1\"]}],\"terms\":[{\"term\":\"术语\",\"definition\":\"解释\",\"evidence\":[\"P1\"]}],\"cards\":[{\"question\":\"问题\",\"answer\":\"答案\",\"evidence\":[\"P1\"]}],\"note\":\"补充说明\"}。status为ok时：summary必须3-5条，terms至少3条，cards至少3条；每条summary、term、card都必须填写至少1个证据编号，编号只能来自下方【证据片段】，不得编造编号或原文没有的事实。status不为ok时，summary、terms、cards都必须为空数组。\n\n【证据片段】\n[P1] 数据结构排序算法复习：快速排序选择基准元素把数组分成两部分，平均时间复杂度O(nlogn)，最坏O(n^2)，不稳定；\n[P2] 归并排序采用分治思想，需要额外O(n)空间，是稳定排序；\n[P3] 堆排序利用大根堆每次取出堆顶元素，时间复杂度O(nlogn)，原地排序但不稳定。\n[P4] 冒泡排序和插入排序在数据基本有序时效率较高。\n\n【笔记原文】\n数据结构排序算法复习：快速排序选择基准元素把数组分成两部分，平均时间复杂度O(nlogn)，最坏O(n^2)，不稳定；归并排序采用分治思想，需要额外O(n)空间，是稳定排序；堆排序利用大根堆每次取出堆顶元素，时间复杂度O(nlogn)，原地排序但不稳定。冒泡排序和插入排序在数据基本有序时效率较高。"
+    }
+  ],
+  "raw_content": "{\"status\":\"ok\",\"title\":\"数据结构排序算法复习\",\"summary\":[{\"point\":\"快速排序通过选择基准元素将数组分为两部分，平均时间复杂度O(nlogn)，最坏O(n^2)，且不稳定\",\"evidence\":[\"P1\"]},{\"point\":\"归并排序采用分治思想，需要额外O(n)空间，是稳定排序\",\"evidence\":[\"P2\"]},{\"point\":\"堆排序利用大根堆每次取出堆顶元素，时间复杂度O(nlogn)，原地但不稳定\",\"evidence\":[\"P3\"]},{\"point\":\"冒泡排序和插入排序在数据基本有序时效率较高\",\"evidence\":[\"P4\"]}],\"terms\":[{\"term\":\"快速排序\",\"definition\":\"选择基准元素把数组分成两部分的排序算法，平均时间复杂度O(nlogn)，最坏O(n^2)，不稳定\",\"evidence\":[\"P1\"]},{\"term\":\"归并排序\",\"definition\":\"采用分治思想的排序算法，需要额外O(n)空间，是稳定排序\",\"evidence\":[\"P2\"]},{\"term\":\"堆排序\",\"definition\":\"利用大根堆每次取出堆顶元素的排序算法，时间复杂度O(nlogn)，原地排序但不稳定\",\"evidence\":[\"P3\"]},{\"term\":\"稳定排序\",\"definition\":\"相等元素在排序后相对次序保持不变的排序性质，如归并排序是稳定排序\",\"evidence\":[\"P2\"]}],\"cards\":[{\"question\":\"快速排序的平均时间复杂度和最坏时间复杂度分别是多少？\",\"answer\":\"平均O(nlogn)，最坏O(n^2)，且是不稳定排序\",\"evidence\":[\"P1\"]},{\"question\":\"归并排序的空间复杂度和稳定性如何？\",\"answer\":\"需要额外O(n)空间，是稳定排序\",\"evidence\":[\"P2\"]},{\"question\":\"堆排序的时间复杂度和稳定性如何？是否为原地排序？\",\"answer\":\"时间复杂度O(nlogn)，原地排序但不稳定\",\"evidence\":[\"P3\"]},{\"question\":\"哪些排序算法在数据基本有序时效率较高？\",\"answer\":\"冒泡排序和插入排序\",\"evidence\":[\"P4\"]}],\"note\":\"本笔记覆盖快速排序、归并排序、堆排序、冒泡排序和插入排序的核心性质，复习时可重点对比各算法的时间复杂度、空间复杂度与稳定性。\"}",
+  "usage": {
+    "prompt_tokens": 447,
+    "completion_tokens": 466,
+    "total_tokens": 913
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "cloud_called": true,
+  "cloud_latency_ms": 3303,
+  "model_requested": "deepseek-chat",
+  "model_returned": "deepseek-flash",
+  "error": null,
+  "request_id": "6f3ba27c-9183-4b76-9264-332452eaf85b",
+  "latency_ms": 3304
+}

@@ -1,0 +1,136 @@
+{
+  "run_id": "20261201-091316-0d58f7",
+  "created_at": "2026-12-01T09:13:16",
+  "prompt_version": "v2",
+  "title": "含代码的Python笔记",
+  "input_chars": 173,
+  "status": "ok",
+  "pack": {
+    "status": "ok",
+    "title": "Python列表推导式与生成器表达式复习",
+    "summary": [
+      {
+        "point": "列表推导式的基本语法为[表达式 for 变量 in 可迭代对象 if 条件]，能在一行内同时完成筛选与映射。",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "point": "示例[x*x for x in range(10) if x%2==0]生成0到9中偶数的平方。",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "point": "生成器表达式将方括号换成圆括号，按需计算，更节省内存。",
+        "evidence": [
+          "P2"
+        ]
+      },
+      {
+        "point": "推导式中的变量作用域仅在表达式内部，写法比普通for循环更紧凑，但可读性需注意。",
+        "evidence": [
+          "P3"
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "列表推导式",
+        "definition": "一种用[表达式 for 变量 in 可迭代对象 if 条件]形式在一行内完成筛选和映射的列表构造语法。",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "term": "生成器表达式",
+        "definition": "把列表推导式的方括号换成圆括号的表达式，按需计算，更节省内存。",
+        "evidence": [
+          "P2"
+        ]
+      },
+      {
+        "term": "变量作用域",
+        "definition": "推导式中变量的有效范围，仅限表达式内部。",
+        "evidence": [
+          "P3"
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "question": "列表推导式的基本语法是什么？",
+        "answer": "[表达式 for 变量 in 可迭代对象 if 条件]。",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "question": "[x*x for x in range(10) if x%2==0]会生成什么？",
+        "answer": "生成0到9中偶数的平方。",
+        "evidence": [
+          "P1"
+        ]
+      },
+      {
+        "question": "生成器表达式与列表推导式在写法上有何区别，优势是什么？",
+        "answer": "把方括号换成圆括号，按需计算，更节省内存。",
+        "evidence": [
+          "P2"
+        ]
+      },
+      {
+        "question": "推导式中变量的作用域范围是什么？",
+        "answer": "只在表达式内部。",
+        "evidence": [
+          "P3"
+        ]
+      }
+    ],
+    "note": "推导式写法紧凑，但需权衡可读性；生成器表达式适合大数据或流式处理场景。"
+  },
+  "evidence": [
+    {
+      "id": "P1",
+      "text": "Python列表推导式复习：列表推导式的基本语法是[表达式 for 变量 in 可迭代对象 if 条件]，它可以在一行内完成筛选和映射，例如[x*x for x in range(10) if x%2==0]生成偶数的平方。"
+    },
+    {
+      "id": "P2",
+      "text": "生成器表达式把方括号换成圆括号，按需计算更节省内存。"
+    },
+    {
+      "id": "P3",
+      "text": "注意推导式中的变量作用域只在表达式内部，可读性比普通for循环更紧凑。"
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是SmartNote AI的课程笔记整理模块，服务计算机专业课程复习。只输出合法JSON，不要输出Markdown代码块。内容不是计算机课程笔记时status设为out_of_scope并说明无法整理；是课程材料但没有可整理的知识点（如仅课程事务通知）时status设为insufficient。"
+    },
+    {
+      "role": "user",
+      "content": "【任务要求】\n输出结构固定为：{\"status\":\"ok|insufficient|out_of_scope\",\"title\":\"标题\",\"summary\":[{\"point\":\"要点\",\"evidence\":[\"P1\"]}],\"terms\":[{\"term\":\"术语\",\"definition\":\"解释\",\"evidence\":[\"P1\"]}],\"cards\":[{\"question\":\"问题\",\"answer\":\"答案\",\"evidence\":[\"P1\"]}],\"note\":\"补充说明\"}。status为ok时：summary必须3-5条，terms至少3条，cards至少3条；每条summary、term、card都必须填写至少1个证据编号，编号只能来自下方【证据片段】，不得编造编号或原文没有的事实。status不为ok时，summary、terms、cards都必须为空数组。\n\n【证据片段】\n[P1] Python列表推导式复习：列表推导式的基本语法是[表达式 for 变量 in 可迭代对象 if 条件]，它可以在一行内完成筛选和映射，例如[x*x for x in range(10) if x%2==0]生成偶数的平方。\n[P2] 生成器表达式把方括号换成圆括号，按需计算更节省内存。\n[P3] 注意推导式中的变量作用域只在表达式内部，可读性比普通for循环更紧凑。\n\n【笔记原文】\nPython列表推导式复习：列表推导式的基本语法是[表达式 for 变量 in 可迭代对象 if 条件]，它可以在一行内完成筛选和映射，例如[x*x for x in range(10) if x%2==0]生成偶数的平方。生成器表达式把方括号换成圆括号，按需计算更节省内存。注意推导式中的变量作用域只在表达式内部，可读性比普通for循环更紧凑。"
+    }
+  ],
+  "raw_content": "{\"status\":\"ok\",\"title\":\"Python列表推导式与生成器表达式复习\",\"summary\":[{\"point\":\"列表推导式的基本语法为[表达式 for 变量 in 可迭代对象 if 条件]，能在一行内同时完成筛选与映射。\",\"evidence\":[\"P1\"]},{\"point\":\"示例[x*x for x in range(10) if x%2==0]生成0到9中偶数的平方。\",\"evidence\":[\"P1\"]},{\"point\":\"生成器表达式将方括号换成圆括号，按需计算，更节省内存。\",\"evidence\":[\"P2\"]},{\"point\":\"推导式中的变量作用域仅在表达式内部，写法比普通for循环更紧凑，但可读性需注意。\",\"evidence\":[\"P3\"]}],\"terms\":[{\"term\":\"列表推导式\",\"definition\":\"一种用[表达式 for 变量 in 可迭代对象 if 条件]形式在一行内完成筛选和映射的列表构造语法。\",\"evidence\":[\"P1\"]},{\"term\":\"生成器表达式\",\"definition\":\"把列表推导式的方括号换成圆括号的表达式，按需计算，更节省内存。\",\"evidence\":[\"P2\"]},{\"term\":\"变量作用域\",\"definition\":\"推导式中变量的有效范围，仅限表达式内部。\",\"evidence\":[\"P3\"]}],\"cards\":[{\"question\":\"列表推导式的基本语法是什么？\",\"answer\":\"[表达式 for 变量 in 可迭代对象 if 条件]。\",\"evidence\":[\"P1\"]},{\"question\":\"[x*x for x in range(10) if x%2==0]会生成什么？\",\"answer\":\"生成0到9中偶数的平方。\",\"evidence\":[\"P1\"]},{\"question\":\"生成器表达式与列表推导式在写法上有何区别，优势是什么？\",\"answer\":\"把方括号换成圆括号，按需计算，更节省内存。\",\"evidence\":[\"P2\"]},{\"question\":\"推导式中变量的作用域范围是什么？\",\"answer\":\"只在表达式内部。\",\"evidence\":[\"P3\"]}],\"note\":\"推导式写法紧凑，但需权衡可读性；生成器表达式适合大数据或流式处理场景。\"}",
+  "usage": {
+    "prompt_tokens": 457,
+    "completion_tokens": 448,
+    "total_tokens": 905
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "cloud_called": true,
+  "cloud_latency_ms": 3179,
+  "model_requested": "deepseek-chat",
+  "model_returned": "deepseek-flash",
+  "error": null,
+  "request_id": "72a16236-c7a4-40cc-a8e6-fbd5ba8d202b",
+  "latency_ms": 3180
+}

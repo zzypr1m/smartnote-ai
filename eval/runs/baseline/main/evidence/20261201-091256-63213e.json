@@ -1,0 +1,69 @@
+{
+  "run_id": "20261201-091256-63213e",
+  "created_at": "2026-12-01T09:12:56",
+  "prompt_version": "v2",
+  "title": "非课程内容（菜谱）",
+  "input_chars": 77,
+  "status": "out_of_scope",
+  "pack": {
+    "status": "out_of_scope",
+    "title": "非计算机课程内容：番茄炒蛋食谱",
+    "summary": [],
+    "terms": [],
+    "cards": [],
+    "note": "该内容为番茄炒蛋的烹饪食谱，不属于计算机专业课程笔记，无法按课程复习要求整理知识点。"
+  },
+  "evidence": [
+    {
+      "id": "P1",
+      "text": "番茄炒蛋做法：准备两个番茄和三个鸡蛋，鸡蛋打散加少许盐，热锅倒油先炒鸡蛋盛出；"
+    },
+    {
+      "id": "P2",
+      "text": "再放番茄块翻炒出汁，加入一勺糖和半勺盐，最后倒回鸡蛋翻匀即可出锅，撒上葱花。"
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是SmartNote AI的课程笔记整理模块，服务计算机专业课程复习。只输出合法JSON，不要输出Markdown代码块。内容不是计算机课程笔记时status设为out_of_scope并说明无法整理；是课程材料但没有可整理的知识点（如仅课程事务通知）时status设为insufficient。"
+    },
+    {
+      "role": "user",
+      "content": "【任务要求】\n输出结构固定为：{\"status\":\"ok|insufficient|out_of_scope\",\"title\":\"标题\",\"summary\":[{\"point\":\"要点\",\"evidence\":[\"P1\"]}],\"terms\":[{\"term\":\"术语\",\"definition\":\"解释\",\"evidence\":[\"P1\"]}],\"cards\":[{\"question\":\"问题\",\"answer\":\"答案\",\"evidence\":[\"P1\"]}],\"note\":\"补充说明\"}。status为ok时：summary必须3-5条，terms至少3条，cards至少3条；每条summary、term、card都必须填写至少1个证据编号，编号只能来自下方【证据片段】，不得编造编号或原文没有的事实。status不为ok时，summary、terms、cards都必须为空数组。\n\n【证据片段】\n[P1] 番茄炒蛋做法：准备两个番茄和三个鸡蛋，鸡蛋打散加少许盐，热锅倒油先炒鸡蛋盛出；\n[P2] 再放番茄块翻炒出汁，加入一勺糖和半勺盐，最后倒回鸡蛋翻匀即可出锅，撒上葱花。\n\n【笔记原文】\n番茄炒蛋做法：准备两个番茄和三个鸡蛋，鸡蛋打散加少许盐，热锅倒油先炒鸡蛋盛出；再放番茄块翻炒出汁，加入一勺糖和半勺盐，最后倒回鸡蛋翻匀即可出锅，撒上葱花。"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"status\":\"out_of_scope\",\"title\":\"\",\"summary\":[],\"terms\":[],\"cards\":[],\"note\":\"该内容为番茄炒蛋的烹饪食谱，不属于计算机专业课程笔记，无法按课程复习要求整理知识点。\"}"
+    },
+    {
+      "role": "user",
+      "content": "上一次输出未通过程序校验：字段title不符合要求：String should have at least 1 character。请严格按照输出结构修正：summary 3-5条，terms至少3条，cards至少3条；每条都必须引用【证据片段】中真实存在的编号，不要编造。"
+    }
+  ],
+  "raw_content": "{\"status\":\"out_of_scope\",\"title\":\"非计算机课程内容：番茄炒蛋食谱\",\"summary\":[],\"terms\":[],\"cards\":[],\"note\":\"该内容为番茄炒蛋的烹饪食谱，不属于计算机专业课程笔记，无法按课程复习要求整理知识点。\"}",
+  "usage": {
+    "prompt_tokens": 876,
+    "completion_tokens": 109,
+    "total_tokens": 985
+  },
+  "attempts": [
+    {
+      "index": 1,
+      "ok": false,
+      "error": "字段title不符合要求：String should have at least 1 character"
+    },
+    {
+      "index": 2,
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "cloud_called": true,
+  "cloud_latency_ms": 3354,
+  "model_requested": "deepseek-chat",
+  "model_returned": "deepseek-flash",
+  "error": null,
+  "request_id": "bf14fb08-875e-4168-8d2f-3c9298320c36",
+  "latency_ms": 3356
+}

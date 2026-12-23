@@ -1,0 +1,4 @@
+﻿smartnote.db
+__pycache__/
+.pytest_cache/
+/evidence/
