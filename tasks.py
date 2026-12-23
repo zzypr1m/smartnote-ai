@@ -4,6 +4,7 @@ import json
 import re
 import sqlite3
 import threading
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -12,6 +13,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 import config
+import security
 from fallback import rule_pack
 from pipeline import ReviewService
 from schema import ReviewPack
@@ -188,10 +190,18 @@ class TaskManager:
         if note is None:
             raise LookupError("笔记不存在")
         text = (note["content"] or "").strip()
-        if len(text) < config.MIN_INPUT_CHARS:
-            raise ValueError(f"笔记正文不足{config.MIN_INPUT_CHARS}字，请先补充内容再生成")
-        if len(text) > config.MAX_INPUT_CHARS:
-            raise ValueError(f"笔记正文超过{config.MAX_INPUT_CHARS}字，请拆分后再生成")
+        # 入口安全校验：长度、脚本标记、密钥特征，与AI链路使用同一套规则
+        check = security.validate_input(text)
+        if not check["ok"]:
+            if "长度" in check["violations"]:
+                if check["chars"] < config.MIN_INPUT_CHARS:
+                    raise ValueError(f"笔记正文不足{config.MIN_INPUT_CHARS}字，请先补充内容再生成")
+                raise ValueError(f"笔记正文超过{config.MAX_INPUT_CHARS}字，请拆分后再生成")
+            if "密钥特征" in check["violations"]:
+                raise ValueError("笔记中出现疑似密钥/令牌，已拒绝处理，请删除后重试")
+            if "脚本标记" in check["violations"]:
+                raise ValueError("笔记包含脚本或事件属性，已按格式规则拒绝")
+            raise ValueError("输入格式不符合要求，已拒绝")
 
         with self._lock:
             conn = self.connect()
@@ -279,10 +289,16 @@ class TaskManager:
                 "latency_ms": run.get("latency_ms", 0),
                 "model_returned": run.get("model_returned", ""),
                 "prompt_version": run.get("prompt_version", "v2"),
+                "security": run.get("security"),
             }
+            if not self._save_pack_verified(row["note_id"], task_no, run["pack"], source="ai"):
+                self._finish(task_no, "failed", error={
+                    "kind": "write_unverified",
+                    "message": "复习包写入未通过回读核对，已停止，请重新生成或重试",
+                })
+                return
             if self._finish(task_no, "succeeded", result=result) == 0:
-                return  # 期间被取消，结果丢弃
-            self._save_pack(row["note_id"], task_no, run["pack"], source="ai", edited=False)
+                return  # 期间被取消，任务状态保持取消
             return
 
         error = run.get("error") or {"kind": status or "error", "message": "生成失败"}
@@ -298,6 +314,29 @@ class TaskManager:
         )
         conn.commit()
         conn.close()
+
+    def _save_pack_verified(self, note_id, task_no, payload, source="ai", edited=False):
+        """写入后立即回读核对：失败先核实是否已写入，再决定重试，避免重复或半写入。"""
+        for attempt in (1, 2):
+            try:
+                self._save_pack(note_id, task_no, payload, source=source, edited=edited)
+            except sqlite3.OperationalError as error:
+                security.audit("write_error", note_id=note_id, attempt=attempt,
+                               error=str(error)[:60])
+                time.sleep(0.2)
+                continue
+            conn = self.connect()
+            row = conn.execute("SELECT payload FROM review_packs WHERE note_id=?", (note_id,)).fetchone()
+            conn.close()
+            if row is not None:
+                try:
+                    stored = json.loads(row["payload"])
+                except json.JSONDecodeError:
+                    stored = None
+                if stored == payload:
+                    return True
+            security.audit("write_verify_failed", note_id=note_id, attempt=attempt)
+        return False
 
     # ---------- 取消 / 降级 / 保存 ----------
     def cancel_task(self, task_no):
@@ -343,7 +382,7 @@ class TaskManager:
             "prompt_version": "rule",
         }
         self._finish(task_no, "succeeded", result=result, only_if_active=False)
-        self._save_pack(row["note_id"], task_no, pack, source="fallback", edited=False)
+        self._save_pack_verified(row["note_id"], task_no, pack, source="fallback")
         return self._task_view(self._task_row(task_no))
 
     def save_pack(self, note_id, payload, source="ai_edited"):
@@ -359,7 +398,9 @@ class TaskManager:
             (note_id,),
         ).fetchone()
         conn.close()
-        self._save_pack(note_id, task["task_no"] if task else None, payload, source=source, edited=True)
+        if not self._save_pack_verified(note_id, task["task_no"] if task else None, payload,
+                                        source=source, edited=True):
+            raise ValueError("复习包保存未通过回读核对，请重试")
         return self.note_state(note_id)
 
     def delete_pack(self, note_id):
