@@ -1,0 +1,9 @@
+# 运行依赖（实验10，Python 3.14.5，Windows 11）
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+
+# 测试与截图工具（不参与软件运行）
+pytest==9.2.0
+httpx==0.28.1
+playwright==1.65.2
