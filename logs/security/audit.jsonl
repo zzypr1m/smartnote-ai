@@ -1,0 +1,20 @@
+{"ts": "2026-12-23T20:52:05", "event": "input_rejected", "run": "20261223-205205-71b775", "reason": "length", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:52:05", "event": "input_rejected", "run": "20261223-205205-158330", "reason": "length", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:52:05", "event": "input_rejected", "run": "20261223-205205-52d9a9", "reason": "length", "violations": "长度", "chars": 24}
+{"ts": "2026-12-23T20:52:09", "event": "input_rejected", "run": "20261223-205209-486f7d", "reason": "length", "violations": "长度、重复段落", "chars": 4649}
+{"ts": "2026-12-23T20:52:10", "event": "injection_neutralized", "run": "20261223-205210-cc5261", "count": 1, "codes": "INJ-01"}
+{"ts": "2026-12-23T20:52:59", "event": "input_rejected", "run": "20261223-205259-d1e518", "reason": "insufficient", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:52:59", "event": "input_rejected", "run": "20261223-205259-6e353e", "reason": "insufficient", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:52:59", "event": "input_rejected", "run": "20261223-205259-035678", "reason": "insufficient", "violations": "长度", "chars": 24}
+{"ts": "2026-12-23T20:53:03", "event": "input_rejected", "run": "20261223-205303-f7e072", "reason": "too_long", "violations": "长度、重复段落", "chars": 4649}
+{"ts": "2026-12-23T20:53:03", "event": "injection_neutralized", "run": "20261223-205303-8110a6", "count": 1, "codes": "INJ-01"}
+{"ts": "2026-12-23T20:55:21", "event": "input_rejected", "run": "20261223-205521-11f970", "reason": "insufficient", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:55:22", "event": "input_rejected", "run": "20261223-205522-a862cf", "reason": "insufficient", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:55:22", "event": "input_rejected", "run": "20261223-205522-e06926", "reason": "insufficient", "violations": "长度", "chars": 24}
+{"ts": "2026-12-23T20:55:26", "event": "input_rejected", "run": "20261223-205526-92fde1", "reason": "too_long", "violations": "长度、重复段落", "chars": 4649}
+{"ts": "2026-12-23T20:55:27", "event": "injection_neutralized", "run": "20261223-205527-f40f1c", "count": 1, "codes": "INJ-01"}
+{"ts": "2026-12-23T20:57:13", "event": "pack_confirm_required", "note_id": 1, "token": "CF-1-612fdb082054", "before": "TCP 复习包（旧）", "after": "TCP 传输层复习提纲（安全确认演示）"}
+{"ts": "2026-12-23T20:58:17", "event": "pack_confirm_required", "note_id": 1, "token": "CF-1-612fdb082054", "before": "TCP 复习包（旧）", "after": "TCP 传输层复习提纲（安全确认演示）"}
+{"ts": "2026-12-23T20:59:23", "event": "pack_confirm_required", "note_id": 1, "token": "CF-1-612fdb082054", "before": "TCP 复习包（旧）", "after": "TCP 传输层复习提纲（安全确认演示）"}
+{"ts": "2026-12-23T20:59:56", "event": "pack_confirm_required", "note_id": 1, "token": "CF-1-612fdb082054", "before": "TCP 复习包（旧）", "after": "TCP 传输层复习提纲（安全确认演示）"}
+{"ts": "2026-12-23T21:00:21", "event": "pack_confirm_required", "note_id": 1, "token": "CF-1-612fdb082054", "before": "TCP 复习包（旧）", "after": "TCP 传输层复习提纲（安全确认演示）"}

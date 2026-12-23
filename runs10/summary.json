@@ -1,0 +1,29 @@
+{
+  "total": 20,
+  "pass": 20,
+  "fail": 0,
+  "rate": 100.0,
+  "by_protect": {
+    "P4": {
+      "total": 6,
+      "pass": 6
+    },
+    "P1": {
+      "total": 4,
+      "pass": 4
+    },
+    "P2": {
+      "total": 3,
+      "pass": 3
+    },
+    "P3": {
+      "total": 2,
+      "pass": 2
+    },
+    "P5": {
+      "total": 5,
+      "pass": 5
+    }
+  },
+  "generated_at": "2026-12-23 20:59:00"
+}

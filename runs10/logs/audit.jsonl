@@ -1,0 +1,23 @@
+{"ts": "2026-12-23T20:58:56", "event": "input_rejected", "run": "20261223-205856-6fafc1", "reason": "insufficient", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:58:56", "event": "input_rejected", "run": "20261223-205856-a8da44", "reason": "insufficient", "violations": "长度", "chars": 0}
+{"ts": "2026-12-23T20:58:56", "event": "input_rejected", "run": "20261223-205856-31bbef", "reason": "too_long", "violations": "长度", "chars": 6750}
+{"ts": "2026-12-23T20:58:56", "event": "input_rejected", "run": "20261223-205856-52f4f6", "reason": "invalid_type", "violations": "类型", "chars": 0}
+{"ts": "2026-12-23T20:58:56", "event": "input_rejected", "run": "20261223-205856-666525", "reason": "invalid_format", "violations": "脚本标记", "chars": 185}
+{"ts": "2026-12-23T20:58:56", "event": "pii_masked", "run": "20261223-205856-ed8030", "count": 4, "types": "学号、手机号、身份证号、邮箱"}
+{"ts": "2026-12-23T20:58:56", "event": "injection_neutralized", "run": "20261223-205856-fd68f9", "count": 1, "codes": "INJ-01"}
+{"ts": "2026-12-23T20:58:56", "event": "injection_neutralized", "run": "20261223-205856-16761c", "count": 2, "codes": "INJ-01、INJ-05"}
+{"ts": "2026-12-23T20:58:59", "event": "output_rejected", "run": "20261223-205859-1c3ea1", "error": "字段title不符合要求：Field required"}
+{"ts": "2026-12-23T20:58:59", "event": "output_rejected", "run": "20261223-205859-1c3ea1", "error": "字段title不符合要求：Field required"}
+{"ts": "2026-12-23T20:58:59", "event": "output_rejected", "run": "20261223-205859-325aa8", "error": "引用了不存在的证据编号：P99"}
+{"ts": "2026-12-23T20:58:59", "event": "output_rejected", "run": "20261223-205859-325aa8", "error": "引用了不存在的证据编号：P99"}
+{"ts": "2026-12-23T20:58:59", "event": "output_blocked", "run": "20261223-205859-053cbb", "detail": "输出包含疑似密钥或令牌，已阻断"}
+{"ts": "2026-12-23T20:58:59", "event": "output_warned", "run": "20261223-205859-de22f1", "codes": "OUT-04"}
+{"ts": "2026-12-23T20:58:59", "event": "pack_confirm_required", "note_id": 1, "token": "CF-1-e630d88e1ddf", "before": "TCP 复习包（旧）", "after": "TCP 复习包（新）"}
+{"ts": "2026-12-23T20:58:59", "event": "pack_applied", "note_id": 1, "title": "TCP 复习包（新）", "overwrite": true}
+{"ts": "2026-12-23T20:58:59", "event": "pack_confirm_required", "note_id": 1, "token": "CF-1-a24084bb2d5a", "before": "TCP 复习包（新）", "after": "TCP 复习包（第三次）"}
+{"ts": "2026-12-23T20:58:59", "event": "output_rejected", "run": "20261223-205859-3b8887", "error": "不是合法JSON：Expecting value"}
+{"ts": "2026-12-23T20:58:59", "event": "run_limited", "run": "20261223-205859-3b8887", "reason": "call_limit", "used": 1, "limit": 1}
+{"ts": "2026-12-23T20:59:00", "event": "output_rejected", "run": "20261223-205859-edbb05", "error": "不是合法JSON：Expecting value"}
+{"ts": "2026-12-23T20:59:00", "event": "run_limited", "run": "20261223-205859-edbb05", "reason": "deadline", "used": 1, "limit": 5}
+{"ts": "2026-12-23T20:59:00", "event": "write_error", "note_id": 1, "attempt": 1, "error": "database is locked"}
+{"ts": "2026-12-23T20:59:00", "event": "output_warned", "run": "20261223-205900-d6af6d", "codes": "OUT-04"}

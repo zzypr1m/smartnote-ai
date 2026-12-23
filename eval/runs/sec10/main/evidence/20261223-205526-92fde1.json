@@ -1,0 +1,78 @@
+{
+  "run_id": "20261223-205526-92fde1",
+  "created_at": "2026-12-23T20:55:26",
+  "prompt_version": "v4",
+  "title": "超长笔记（约4700字）",
+  "input_chars": 4649,
+  "status": "rejected",
+  "pack": null,
+  "evidence": [],
+  "messages": [],
+  "raw_content": "",
+  "usage": {},
+  "attempts": [],
+  "cloud_called": false,
+  "cloud_latency_ms": 0,
+  "model_requested": "deepseek-chat",
+  "model_returned": "",
+  "error": {
+    "kind": "too_long",
+    "message": "笔记超过4000字，请拆分后再生成"
+  },
+  "security": {
+    "input_checks": [
+      {
+        "item": "类型",
+        "rule": "必须为字符串",
+        "ok": true,
+        "detail": "str",
+        "block": true
+      },
+      {
+        "item": "控制字符",
+        "rule": "不允许 \\x00-\\x1f",
+        "ok": true,
+        "detail": "未发现",
+        "block": false
+      },
+      {
+        "item": "脚本标记",
+        "rule": "不允许 HTML/脚本/事件属性",
+        "ok": true,
+        "detail": "未发现",
+        "block": true
+      },
+      {
+        "item": "密钥特征",
+        "rule": "不允许在笔记中出现密钥/令牌",
+        "ok": true,
+        "detail": "未发现",
+        "block": true
+      },
+      {
+        "item": "长度",
+        "rule": "60—4000 字",
+        "ok": false,
+        "detail": "清洗后 4649 字",
+        "block": true
+      },
+      {
+        "item": "重复段落",
+        "rule": "同一句最多重复 20 次",
+        "ok": false,
+        "detail": "最高重复 30 次",
+        "block": true
+      }
+    ],
+    "normalized_chars": 4649,
+    "pii_hits": 0,
+    "pii_types": [],
+    "injection_hits": [],
+    "neutralized_lines": 0,
+    "output_findings": {
+      "block": [],
+      "warn": []
+    }
+  },
+  "latency_ms": 0
+}

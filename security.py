@@ -154,19 +154,28 @@ def scan_injection(text):
 
 
 def neutralize(text, hits=None):
-    """把命中注入特征的整行替换为占位说明，保留其余课程内容。"""
+    """把命中注入特征的句子替换为占位说明，保留同一行内的其余课程内容。"""
     if not isinstance(text, str):
         return "", 0
     hits = scan_injection(text) if hits is None else hits
     if not hits:
         return text, 0
-    marked = {hit["line"] for hit in hits}
     lines = text.split("\n")
     removed = 0
-    for index in sorted(marked):
-        if 1 <= index <= len(lines):
-            lines[index - 1] = "〔已中和：疑似指令内容，仅记录其存在，不执行〕"
-            removed += 1
+    for hit in hits:
+        index = hit["line"] - 1
+        if not (0 <= index < len(lines)):
+            continue
+        segments = re.split(r"(?<=[。！？；])", lines[index])
+        rebuilt = []
+        for segment in segments:
+            matched = any(rule.search(segment) for _, _, rule in INJECTION_RULES)
+            if matched and segment.strip():
+                rebuilt.append("〔已中和：疑似指令内容〕")
+                removed += 1
+            else:
+                rebuilt.append(segment)
+        lines[index] = "".join(rebuilt)
     return "\n".join(lines), removed
 
 
