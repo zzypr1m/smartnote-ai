@@ -124,12 +124,12 @@ async def handle_not_found(request: Request, error: LookupError):
 
 @app.get("/")
 def home():
-    return FileResponse(os.path.join(BASE, "static", "index.html"))
+    return FileResponse(os.path.join(BASE, "static", "index.html"), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/detail")
 def detail_page():
-    return FileResponse(os.path.join(BASE, "static", "detail.html"))
+    return FileResponse(os.path.join(BASE, "static", "detail.html"), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/api/health")
@@ -363,7 +363,7 @@ def _pack_summary(pack):
 
 @app.get("/security")
 def security_page():
-    return FileResponse(os.path.join(BASE, "static", "security.html"))
+    return FileResponse(os.path.join(BASE, "static", "security.html"), headers={"Cache-Control": "no-store"})
 
 
 @app.post("/api/security/validate")
