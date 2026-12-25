@@ -86,6 +86,12 @@ init_db()
 # 先建课程与笔记表，再初始化任务管理器，避免首次运行时空库的外键报错
 manager = TaskManager()
 
+
+@app.on_event("startup")
+def prepare_demo_data():
+    """无论用 python main.py 还是 uvicorn 启动，空库都自动补齐示例数据。"""
+    seed()
+
 app.mount("/static", StaticFiles(directory=os.path.join(BASE, "static")), name="static")
 if os.path.isdir(config.EVIDENCE_DIR):
     app.mount("/evidence", StaticFiles(directory=config.EVIDENCE_DIR), name="evidence")
