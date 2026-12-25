@@ -32,12 +32,11 @@ smartnote-ai/
 ├── security.py             # 安全层：校验、脱敏、注入识别/中和、输出扫描、审计、调用预算
 ├── config.py               # 模型、输入边界、限额、保留策略
 ├── static/                 # 页面：index.html、detail.html、security.html
-├── eval/                   # 实验9评测：cases.json、run_eval.py、runs/sec10 结果
+├── eval/                   # 实验9评测：cases.json、run_eval.py
 ├── run_security_tests.py   # 实验10安全用例执行脚本（SC-01—SC-20）
 ├── security_cases.json     # 安全用例集
 ├── security_risks.json     # 风险清单
 ├── test_app.py             # 端到端测试（本地模型替身，不消耗额度）
-├── runs10/                 # 安全用例结果、汇总、控制台记录、审计日志
 ├── requirements.txt        # 固定版本依赖
 └── README.md
 ```
