@@ -20,7 +20,6 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DB = config.DB_PATH
 
 app = FastAPI(title="SmartNote AI - 安全加固版", version=config.APP_VERSION)
-manager = TaskManager()
 
 # 一次性写入确认令牌：token → {note_id, expires_at, used}
 CONFIRM_STORE = {}
@@ -84,6 +83,8 @@ def seed(reset=False):
 
 
 init_db()
+# 先建课程与笔记表，再初始化任务管理器，避免首次运行时空库的外键报错
+manager = TaskManager()
 
 app.mount("/static", StaticFiles(directory=os.path.join(BASE, "static")), name="static")
 if os.path.isdir(config.EVIDENCE_DIR):
